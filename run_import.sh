@@ -31,12 +31,13 @@ echo "Checking dependencies..."
 pip3 show pandas &> /dev/null || NEED_PANDAS=1
 pip3 show openpyxl &> /dev/null || NEED_OPENPYXL=1
 pip3 show xlrd &> /dev/null || NEED_XLRD=1
+pip3 show python-calamine &> /dev/null || NEED_CALAMINE=1
 pip3 show psycopg2 &> /dev/null || pip3 show psycopg2-binary &> /dev/null || NEED_PSYCOPG2=1
 
-if [ ! -z "$NEED_PANDAS" ] || [ ! -z "$NEED_OPENPYXL" ] || [ ! -z "$NEED_PSYCOPG2" ]; then
+if [ ! -z "$NEED_PANDAS" ] || [ ! -z "$NEED_OPENPYXL" ] || [ ! -z "$NEED_PSYCOPG2" ] || [ ! -z "$NEED_XLRD" ] || [ ! -z "$NEED_CALAMINE" ]; then
     echo ""
     echo "Missing dependencies detected. Installing..."
-    pip install pandas openpyxl psycopg2-binary xlrd
+    pip install pandas openpyxl psycopg2-binary xlrd python-calamine
     echo ""
     echo "✓ Dependencies installed"
 else

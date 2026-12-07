@@ -18,7 +18,8 @@ Two implementations to convert Excel files to PostgreSQL tables automatically.
 - ✅ Handles NULL values properly
 - ✅ Cleans table and column names to be PostgreSQL compliant
 - ✅ Handles duplicate column names
-- ✅ Batch inserts for performance
+- ✅ Loads data with `COPY ... FROM STDIN` (much faster than INSERTs)
+- ✅ (Python) All columns are created as TEXT; values are stored as shown in Excel (codes keep leading zeros, empty cells become NULL)
 - ✅ Transaction support (commits all or rolls back on error)
 
 ## Python Version
@@ -37,9 +38,8 @@ source venv/bin/activate
 ```
 
 ```bash
-pip install pandas openpyxl psycopg2-binary
-# or for virtual environment:
-# pip install pandas openpyxl psycopg2-binary
+pip install pandas openpyxl xlrd psycopg2-binary python-calamine
+# python-calamine is optional but reads Excel files ~4x faster
 ```
 
 ### Usage
